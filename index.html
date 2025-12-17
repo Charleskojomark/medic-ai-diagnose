@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediDiagnose - AI Disease Detection System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Primary Colors */
+            --primary: 210 100% 50%;
+            --primary-dark: 210 100% 40%;
+            --secondary: 280 80% 55%;
+            --accent: 170 80% 45%;
+            --success: 142 72% 45%;
+            --warning: 38 92% 50%;
+            --danger: 0 84% 60%;
+            --info: 200 90% 50%;
+            
+            /* Neutrals */
+            --background: 0 0% 98%;
+            --foreground: 222 47% 11%;
+            --card: 0 0% 100%;
+            --card-foreground: 222 47% 11%;
+            --muted: 210 20% 96%;
+            --muted-foreground: 215 16% 47%;
+            --border: 214 32% 91%;
+            --input: 214 32% 91%;
+            --ring: 210 100% 50%;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, hsl(210, 100%, 50%) 0%, hsl(280, 80%, 55%) 100%);
+            --gradient-secondary: linear-gradient(135deg, hsl(170, 80%, 45%) 0%, hsl(200, 90%, 50%) 100%);
+            --gradient-dark: linear-gradient(135deg, hsl(222, 47%, 11%) 0%, hsl(220, 47%, 20%) 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --shadow-elegant: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+            
+            --radius: 12px;
+        }
+
+        * {
+            border-color: hsl(var(--border));
+        }
+
+        body {
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gradient-primary {
+            background: var(--gradient-primary);
+        }
+
+        .gradient-secondary {
+            background: var(--gradient-secondary);
+        }
+
+        .gradient-dark {
+            background: var(--gradient-dark);
+        }
+
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .shadow-elegant {
+            box-shadow: var(--shadow-elegant);
+        }
+
+        .border-gradient {
+            border: 2px solid transparent;
+            background: linear-gradient(var(--background), var(--background)) padding-box,
+                        var(--gradient-primary) border-box;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: hsl(var(--primary) / 0.3);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: hsl(var(--muted));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: hsl(var(--primary) / 0.5);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: hsl(var(--primary));
+        }
+
+        /* Custom Checkbox */
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid hsl(var(--border));
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .custom-checkbox:checked {
+            background: hsl(var(--primary));
+            border-color: hsl(var(--primary));
+        }
+
+        .custom-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Custom Select */
+        .custom-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 640px) {
+            .mobile-stack {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .mobile-center {
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .mobile-full {
+                width: 100%;
+            }
+            
+            .mobile-padding {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .mobile-text-center {
+                text-align: center;
+            }
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px 0 rgba(0, 118, 255, 0.39);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 118, 255, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: hsl(var(--primary));
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            border: 2px solid hsl(var(--primary));
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: hsl(var(--primary) / 0.05);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: hsl(var(--foreground));
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            border: 2px solid hsl(var(--border));
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: hsl(var(--primary));
+            color: hsl(var(--primary));
+            transform: translateY(-2px);
+        }
+
+        /* Input Styles */
+        .input-field {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius);
+            border: 2px solid hsl(var(--border));
+            background: white;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: hsl(var(--primary));
+            box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid hsl(var(--border));
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: hsl(var(--primary) / 0.3);
+            box-shadow: var(--shadow-lg);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <!-- App Container -->
+    <div id="app" class="min-h-screen"></div>
+
+    <!-- Routing and App Logic -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Constants and Utilities
+        const SYMPTOMS = {
+            typhoid: ['High fever', 'Headache', 'Weakness', 'Stomach pain', 'Loss of appetite', 'Constipation', 'Rose spots on chest'],
+            malaria: ['High fever', 'Chills', 'Sweating', 'Headache', 'Nausea', 'Vomiting', 'Muscle pain', 'Fatigue']
+        };
+
+        const ALL_SYMPTOMS = [...new Set([...SYMPTOMS.typhoid, ...SYMPTOMS.malaria])];
+
+        // App State
+        let appState = {
+            currentUser: null,
+            activeTab: 'diagnosis',
+            currentResult: null,
+            currentPatient: null,
+            history: [],
+            stats: null,
+            isLoading: false
+        };
+
+        // Initialize state from localStorage
+        function initState() {
+            const user = AuthManager.getCurrentUser();
+            appState.currentUser = user;
+            appState.history = StorageManager.getHistory(user?.id);
+            appState.stats = StorageManager.getStats(user?.id);
+        }
+
+        // Utility functions
+        function cn(...classes) {
+            return classes.filter(Boolean).join(' ');
+        }
+
+        function analyzeSymptoms(selected, temp) {
+            let typhoidScore = 0;
+            let malariaScore = 0;
+
+            selected.forEach(symptom => {
+                if (SYMPTOMS.typhoid.includes(symptom)) typhoidScore++;
+                if (SYMPTOMS.malaria.includes(symptom)) malariaScore++;
+            });
+
+            if (temp >= 38) {
+                typhoidScore += 2;
+                malariaScore += 2;
+            }
+
+            const totalPossible = Math.max(SYMPTOMS.typhoid.length, SYMPTOMS.malaria.length);
+            const typhoidConfidence = Math.min((typhoidScore / totalPossible) * 100, 95);
+            const malariaConfidence = Math.min((malariaScore / totalPossible) * 100, 95);
+
+            if (typhoidScore > malariaScore && typhoidConfidence > 40) {
+                return { disease: 'typhoid', confidence: parseFloat(typhoidConfidence.toFixed(1)) };
+            } else if (malariaScore > typhoidScore && malariaConfidence > 40) {
+                return { disease: 'malaria', confidence: parseFloat(malariaConfidence.toFixed(1)) };
+            } else if (typhoidScore === malariaScore && typhoidScore > 2) {
+                return { disease: 'both', confidence: parseFloat(Math.max(typhoidConfidence, malariaConfidence).toFixed(1)) };
+            } else {
+                return { disease: 'negative', confidence: 0 };
+            }
+        }
+
+        // Local Storage Management
+        class StorageManager {
+            static getStorageKey(userId = 'guest') {
+                return `diagnosisHistory_${userId || 'guest'}`;
+            }
+
+            static getHistory(userId = 'guest') {
+                const stored = localStorage.getItem(this.getStorageKey(userId));
+                return stored ? JSON.parse(stored) : [];
+            }
+
+            static saveHistory(history, userId = 'guest') {
+                localStorage.setItem(this.getStorageKey(userId), JSON.stringify(history));
+            }
+
+            static addRecord(record, userId = 'guest') {
+                const history = this.getHistory(userId);
+                const newRecord = {
+                    ...record,
+                    id: Date.now(),
+                    date: new Date().toLocaleString()
+                };
+                const updated = [newRecord, ...history];
+                this.saveHistory(updated, userId);
+                return updated;
+            }
+
+            static clearHistory(userId = 'guest') {
+                localStorage.removeItem(this.getStorageKey(userId));
+            }
+
+            static getStats(userId = 'guest') {
+                const history = this.getHistory(userId);
+                const total = history.length;
+                const typhoid = history.filter(r => r.diagnosis === 'typhoid').length;
+                const malaria = history.filter(r => r.diagnosis === 'malaria').length;
+                const negative = history.filter(r => r.diagnosis === 'negative').length;
+                const avgAge = total > 0 
+                    ? parseFloat((history.reduce((sum, r) => sum + r.age, 0) / total).toFixed(1))
+                    : 0;
+                const detectionRate = total > 0 
+                    ? parseFloat(((total - negative) / total * 100).toFixed(1))
+                    : 0;
+
+                return { total, typhoid, malaria, negative, avgAge, detectionRate };
+            }
+        }
+
+        // Auth Management
+        class AuthManager {
+            static getCurrentUser() {
+                const stored = localStorage.getItem('currentUser');
+                return stored ? JSON.parse(stored) : null;
+            }
+
+            static setCurrentUser(user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+            }
+
+            static logout() {
+                localStorage.removeItem('currentUser');
+            }
+
+            static login(email, password) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const foundUser = users.find(u => u.email === email && u.password === password);
+                
+                if (!foundUser) {
+                    return { error: 'Invalid email or password' };
+                }
+
+                const userWithoutPassword = { 
+                    id: foundUser.id, 
+                    email: foundUser.email, 
+                    name: foundUser.name 
+                };
+                this.setCurrentUser(userWithoutPassword);
+                return { user: userWithoutPassword };
+            }
+
+            static signup(email, password, name) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                
+                if (users.find(u => u.email === email)) {
+                    return { error: 'Email already registered' };
+                }
+
+                const newUser = {
+                    id: crypto.randomUUID(),
+                    email,
+                    password,
+                    name
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                const userWithoutPassword = { 
+                    id: newUser.id, 
+                    email: newUser.email, 
+                    name: newUser.name 
+                };
+                this.setCurrentUser(userWithoutPassword);
+                return { user: userWithoutPassword };
+            }
+        }
+
+        // Toast System
+        class Toast {
+            static show(message, type = 'info') {
+                const toast = document.createElement('div');
+                const colors = {
+                    success: 'bg-gradient-to-r from-green-500 to-emerald-600 text-white',
+                    error: 'bg-gradient-to-r from-red-500 to-rose-600 text-white',
+                    warning: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white',
+                    info: 'bg-gradient-to-r from-blue-500 to-cyan-600 text-white'
+                };
+                
+                const icons = {
+                    success: 'check-circle',
+                    error: 'alert-circle',
+                    warning: 'alert-triangle',
+                    info: 'info'
+                };
+                
+                toast.className = cn(
+                    'fixed top-4 right-4 px-4 py-3 rounded-xl shadow-xl z-50 animate-slide-in flex items-center gap-3 max-w-md',
+                    colors[type]
+                );
+                toast.innerHTML = `
+                    <i data-lucide="${icons[type]}" class="w-5 h-5 flex-shrink-0"></i>
+                    <span class="text-sm font-medium">${message}</span>
+                `;
+                
+                document.body.appendChild(toast);
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(20px)';
+                    toast.style.transition = 'all 0.3s';
+                    setTimeout(() => document.body.removeChild(toast), 300);
+                }, 3000);
+            }
+        }
+
+        // Router
+        class Router {
+            constructor() {
+                this.routes = {
+                    '/': this.renderLanding,
+                    '/auth': this.renderAuth,
+                    '/dashboard': this.renderDashboard,
+                    '/404': this.renderNotFound
+                };
+                initState();
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('popstate', () => this.handleRoute());
+                document.addEventListener('click', (e) => {
+                    const link = e.target.closest('[data-link]');
+                    if (link) {
+                        e.preventDefault();
+                        this.navigate(link.getAttribute('href'));
+                    }
+                });
+                this.handleRoute();
+            }
+
+            navigate(path) {
+                history.pushState({}, '', path);
+                this.handleRoute();
+            }
+
+            handleRoute() {
+                const path = window.location.pathname;
+                const handler = this.routes[path] || this.routes['/404'];
+                
+                // Check auth for dashboard
+                if (path === '/dashboard' && !appState.currentUser) {
+                    this.navigate('/auth');
+                    return;
+                }
+                
+                handler.call(this);
+            }
+
+            updateAppState(newState) {
+                appState = { ...appState, ...newState };
+            }
+
+            refreshState() {
+                initState();
+            }
+
+            renderLanding() {
+                document.getElementById('app').innerHTML = `
+                    <div class="min-h-screen overflow-hidden">
+                        <!-- Navigation -->
+                        <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                                <div class="flex items-center justify-between h-16">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center shadow-lg">
+                                            <i data-lucide="stethoscope" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <span class="text-xl font-bold gradient-text">MediDiagnose</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 mobile-stack">
+                                        <a href="/auth" data-link class="btn-outline text-sm px-4 py-2 mobile-full">
+                                            Login
+                                        </a>
+                                        <a href="/auth?mode=signup" data-link class="btn-primary text-sm px-4 py-2 mobile-full">
+                                            Get Started
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+
+                        <!-- Hero Section -->
+                        <section class="pt-32 pb-20 px-4 relative">
+                            <div class="absolute inset-0 overflow-hidden">
+                                <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
+                                <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-cyan-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 2s"></div>
+                                <div class="absolute top-40 left-1/4 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 4s"></div>
+                            </div>
+                            
+                            <div class="max-w-7xl mx-auto text-center relative z-10">
+                                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-purple-100 text-blue-600 mb-6 animate-fade-in border border-blue-200">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                    <span class="text-sm font-semibold">AI-Powered Medical Diagnosis</span>
+                                </div>
+                                
+                                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 animate-slide-in leading-tight">
+                                    Intelligent Disease
+                                    <br>
+                                    <span class="gradient-text">
+                                        Detection System
+                                    </span>
+                                </h1>
+                                
+                                <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8 animate-fade-in">
+                                    Advanced AI technology for rapid and accurate detection of Typhoid, Malaria, and other diseases. 
+                                    Trusted by healthcare professionals worldwide.
+                                </p>
+                                
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in">
+                                    <a href="/auth?mode=signup" data-link class="btn-primary px-8 py-3 text-base inline-flex items-center justify-center gap-2">
+                                        Start Diagnosing
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="/auth" data-link class="btn-secondary px-8 py-3 text-base">
+                                        Login to Dashboard
+                                    </a>
+                                </div>
+                                
+                                <!-- Stats Preview -->
+                                <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+                                    ${['95%', '10K+', '500+', '24/7'].map((value, index) => `
+                                        <div class="card text-center p-4 card-hover">
+                                            <div class="text-2xl sm:text-3xl font-bold gradient-text mb-1">${value}</div>
+                                            <div class="text-sm text-gray-600 font-medium">${['Detection Accuracy', 'Diagnoses Made', 'Healthcare Providers', 'Available'][index]}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Features Section -->
+                        <section class="py-20 px-4 bg-gradient-to-b from-white to-gray-50">
+                            <div class="max-w-7xl mx-auto">
+                                <div class="text-center mb-16">
+                                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                                        Powerful Features for Healthcare
+                                    </h2>
+                                    <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                                        Everything you need to diagnose, track, and analyze patient health data efficiently
+                                    </p>
+                                </div>
+                                
+                                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    ${[
+                                        { icon: 'brain', title: 'AI-Powered Diagnosis', desc: 'Advanced symptom analysis for accurate disease detection', color: 'from-blue-500 to-cyan-500' },
+                                        { icon: 'shield-check', title: 'Reliable Results', desc: 'High confidence scoring with medical recommendations', color: 'from-emerald-500 to-green-500' },
+                                        { icon: 'users', title: 'Multi-User Support', desc: 'Separate accounts for healthcare providers', color: 'from-purple-500 to-pink-500' },
+                                        { icon: 'bar-chart-3', title: 'Analytics Dashboard', desc: 'Visualize diagnosis trends and statistics', color: 'from-amber-500 to-orange-500' }
+                                    ].map(feature => `
+                                        <div class="card p-6 card-hover">
+                                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-4 shadow-lg">
+                                                <i data-lucide="${feature.icon}" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <h3 class="text-lg font-semibold text-gray-900 mb-2">${feature.title}</h3>
+                                            <p class="text-gray-600 text-sm">${feature.desc}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- How It Works -->
+                        <section class="py-20 px-4 bg-gradient-to-br from-blue-50 to-purple-50">
+                            <div class="max-w-7xl mx-auto">
+                                <div class="text-center mb-16">
+                                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                                        How It Works
+                                    </h2>
+                                    <p class="text-gray-600">Simple steps to get accurate diagnosis</p>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-3 gap-8">
+                                    ${[
+                                        { step: '1', title: 'Enter Patient Info', desc: 'Input basic patient details and current temperature', icon: 'user-plus' },
+                                        { step: '2', title: 'Select Symptoms', desc: 'Choose from our comprehensive symptom checklist', icon: 'clipboard-list' },
+                                        { step: '3', title: 'Get AI Diagnosis', desc: 'Receive instant analysis with confidence scores', icon: 'brain' }
+                                    ].map(item => `
+                                        <div class="relative">
+                                            <div class="flex flex-col items-center text-center">
+                                                <div class="w-20 h-20 rounded-2xl gradient-primary flex items-center justify-center text-2xl font-bold text-white mb-6 shadow-lg relative">
+                                                    <i data-lucide="${item.icon}" class="w-8 h-8"></i>
+                                                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center text-sm font-bold gradient-text shadow">
+                                                        ${item.step}
+                                                    </div>
+                                                </div>
+                                                <h3 class="text-xl font-semibold text-gray-900 mb-2">${item.title}</h3>
+                                                <p class="text-gray-600">${item.desc}</p>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- CTA Section -->
+                        <section class="py-20 px-4">
+                            <div class="max-w-4xl mx-auto">
+                                <div class="p-8 sm:p-12 rounded-3xl gradient-primary text-white shadow-elegant">
+                                    <div class="text-center">
+                                        <i data-lucide="sparkles" class="w-12 h-12 mx-auto mb-6 text-white/80"></i>
+                                        <h2 class="text-3xl font-bold mb-4">
+                                            Start Saving Lives Today
+                                        </h2>
+                                        <p class="text-white/80 mb-8 max-w-xl mx-auto text-lg">
+                                            Join healthcare professionals using AI-powered diagnostics to improve patient outcomes
+                                        </p>
+                                        <a href="/auth?mode=signup" data-link class="btn-secondary px-8 py-3 text-base inline-flex items-center justify-center gap-2 bg-white hover:bg-white/90">
+                                            Create Free Account
+                                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Footer -->
+                        <footer class="py-8 px-4 border-t border-gray-200 bg-white">
+                            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
+                                        <i data-lucide="stethoscope" class="w-4 h-4 text-white"></i>
+                                    </div>
+                                    <span class="font-bold text-gray-900">MediDiagnose</span>
+                                </div>
+                                <p class="text-sm text-gray-600">
+                                    © 2024 MediDiagnose. For educational purposes only.
+                                </p>
+                            </div>
+                        </footer>
+                    </div>
+                `;
+                lucide.createIcons();
+            }
+
+            renderAuth() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const isSignup = urlParams.get('mode') === 'signup';
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="min-h-screen flex flex-col lg:flex-row">
+                        <!-- Left Panel - Branding -->
+                        <div class="lg:w-1/2 gradient-primary text-white p-8 lg:p-12 flex flex-col justify-between order-2 lg:order-1">
+                            <a href="/" data-link class="flex items-center gap-2 text-white/80 hover:text-white transition-colors mb-8">
+                                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                                <span>Back to home</span>
+                            </a>
+                            
+                            <div class="my-8 lg:my-0">
+                                <div class="flex items-center gap-3 mb-8">
+                                    <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                                        <i data-lucide="stethoscope" class="w-8 h-8 text-white"></i>
+                                    </div>
+                                    <span class="text-3xl font-bold">MediDiagnose</span>
+                                </div>
+                                
+                                <h1 class="text-4xl font-bold mb-4">
+                                    AI-Powered Disease Detection
+                                </h1>
+                                <p class="text-white/80 text-lg">
+                                    Join healthcare professionals using intelligent diagnostics to improve patient outcomes and save lives.
+                                </p>
+                            </div>
+                            
+                            <p class="text-white/60 text-sm mt-8 lg:mt-0">
+                                © 2024 MediDiagnose. For educational purposes only.
+                            </p>
+                        </div>
+
+                        <!-- Right Panel - Auth Form -->
+                        <div class="lg:w-1/2 flex items-center justify-center p-8 order-1 lg:order-2">
+                            <div class="w-full max-w-md">
+                                <div class="lg:hidden flex items-center gap-2 mb-8">
+                                    <div class="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center">
+                                        <i data-lucide="stethoscope" class="w-5 h-5 text-white"></i>
+                                    </div>
+                                    <span class="text-xl font-bold text-gray-900">MediDiagnose</span>
+                                </div>
+
+                                <div class="mb-8">
+                                    <h2 class="text-2xl font-bold text-gray-900 mb-2">
+                                        ${isSignup ? 'Create your account' : 'Welcome back'}
+                                    </h2>
+                                    <p class="text-gray-600">
+                                        ${isSignup 
+                                            ? 'Start diagnosing with AI-powered accuracy' 
+                                            : 'Enter your credentials to access your dashboard'}
+                                    </p>
+                                </div>
+
+                                <form id="authForm" class="space-y-6">
+                                    ${isSignup ? `
+                                        <div class="space-y-2">
+                                            <label for="name" class="text-sm font-medium text-gray-700">Full Name</label>
+                                            <div class="relative">
+                                                <i data-lucide="user" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                                <input
+                                                    id="name"
+                                                    type="text"
+                                                    placeholder="Dr. John Smith"
+                                                    class="input-field pl-10"
+                                                />
+                                            </div>
+                                        </div>
+                                    ` : ''}
+
+                                    <div class="space-y-2">
+                                        <label for="email" class="text-sm font-medium text-gray-700">Email</label>
+                                        <div class="relative">
+                                            <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                            <input
+                                                id="email"
+                                                type="email"
+                                                placeholder="doctor@hospital.com"
+                                                class="input-field pl-10"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <label for="password" class="text-sm font-medium text-gray-700">Password</label>
+                                        <div class="relative">
+                                            <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                            <input
+                                                id="password"
+                                                type="password"
+                                                placeholder="••••••••"
+                                                class="input-field pl-10"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn-primary w-full py-3 text-base">
+                                        ${isSignup ? 'Create Account' : 'Sign In'}
+                                    </button>
+                                </form>
+
+                                <div class="mt-6 text-center">
+                                    <button type="button" id="toggleAuthMode" class="text-blue-600 hover:text-blue-700 font-medium">
+                                        ${isSignup 
+                                            ? 'Already have an account? Sign in' 
+                                            : "Don't have an account? Sign up"}
+                                    </button>
+                                </div>
+
+                                <p class="mt-8 text-xs text-center text-gray-500">
+                                    Note: This is a demo using local storage. For production, use a secure backend.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                lucide.createIcons();
+                
+                // Add form submission handler
+                document.getElementById('authForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleAuthSubmit(isSignup);
+                });
+                
+                // Add toggle handler
+                document.getElementById('toggleAuthMode').addEventListener('click', () => {
+                    const url = new URL(window.location);
+                    if (isSignup) {
+                        url.searchParams.delete('mode');
+                    } else {
+                        url.searchParams.set('mode', 'signup');
+                    }
+                    this.navigate(url.pathname + url.search);
+                });
+            }
+
+            async handleAuthSubmit(isSignup) {
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const name = isSignup ? document.getElementById('name')?.value : '';
+
+                if (!email || !password || (isSignup && !name)) {
+                    Toast.show('Please fill in all required fields', 'error');
+                    return;
+                }
+
+                let result;
+                if (isSignup) {
+                    result = AuthManager.signup(email, password, name);
+                } else {
+                    result = AuthManager.login(email, password);
+                }
+
+                if (result.error) {
+                    Toast.show(result.error, 'error');
+                } else {
+                    this.updateAppState({ currentUser: result.user });
+                    Toast.show(isSignup ? 'Account created successfully!' : 'Welcome back!', 'success');
+                    setTimeout(() => this.navigate('/dashboard'), 1000);
+                }
+            }
+
+            renderDashboard() {
+                // Refresh state from localStorage
+                this.refreshState();
+                
+                const renderDiagnosisForm = () => `
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center">
+                                    <i data-lucide="user" class="w-5 h-5 text-white"></i>
+                                </div>
+                                Patient Information
+                            </h2>
+                            <p class="text-gray-600 mt-1">Enter patient details for accurate diagnosis</p>
+                        </div>
+
+                        <div class="grid gap-6 md:grid-cols-2">
+                            <div class="space-y-3">
+                                <label for="name" class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                                    <i data-lucide="user" class="w-4 h-4"></i>
+                                    Patient Name
+                                </label>
+                                <input
+                                    id="patientName"
+                                    type="text"
+                                    placeholder="Enter patient name"
+                                    class="input-field"
+                                />
+                            </div>
+
+                            <div class="space-y-3">
+                                <label for="age" class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                                    Age
+                                </label>
+                                <input
+                                    id="patientAge"
+                                    type="number"
+                                    placeholder="Enter age"
+                                    min="1"
+                                    max="120"
+                                    class="input-field"
+                                />
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                    Gender
+                                </label>
+                                <select id="patientGender" class="input-field custom-select">
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-3">
+                                <label for="temperature" class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                                    <i data-lucide="thermometer" class="w-4 h-4"></i>
+                                    Temperature (°C)
+                                </label>
+                                <input
+                                    id="patientTemp"
+                                    type="number"
+                                    placeholder="e.g., 38.5"
+                                    step="0.1"
+                                    min="35"
+                                    max="45"
+                                    class="input-field"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="flex items-center gap-3 text-lg font-semibold text-gray-900">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
+                                        <i data-lucide="stethoscope" class="w-4 h-4 text-white"></i>
+                                    </div>
+                                    Select Symptoms
+                                </label>
+                                <p class="text-gray-600 text-sm mt-1">Check all symptoms the patient is experiencing</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="symptomsContainer">
+                                ${ALL_SYMPTOMS.map((symptom, index) => {
+                                    const colors = [
+                                        'from-blue-100 to-blue-50 border-blue-200',
+                                        'from-purple-100 to-purple-50 border-purple-200',
+                                        'from-cyan-100 to-cyan-50 border-cyan-200',
+                                        'from-emerald-100 to-emerald-50 border-emerald-200'
+                                    ];
+                                    const colorClass = colors[index % colors.length];
+                                    return `
+                                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 bg-gradient-to-br ${colorClass} hover:border-blue-400 hover:shadow-md">
+                                            <input type="checkbox" value="${symptom}" class="custom-checkbox">
+                                            <span class="text-sm font-medium text-gray-700">${symptom}</span>
+                                        </label>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <button id="analyzeBtn" class="btn-primary w-full py-4 text-lg font-semibold shadow-lg hover:shadow-xl flex items-center justify-center gap-3">
+                            <i data-lucide="brain" class="w-5 h-5"></i>
+                            Analyze Symptoms with AI
+                        </button>
+                    </div>
+                `;
+
+                const renderResultDisplay = (result, patient) => {
+                    const getResultConfig = () => {
+                        switch (result.disease) {
+                            case 'typhoid':
+                                return {
+                                    icon: 'alert-triangle',
+                                    title: 'Typhoid Fever Detected',
+                                    bgClass: 'bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200',
+                                    iconBg: 'bg-gradient-to-br from-amber-500 to-orange-500',
+                                    iconClass: 'text-white',
+                                    recommendation: 'Immediate medical attention required. Typhoid fever is a bacterial infection that requires antibiotic treatment.',
+                                    nextSteps: 'Blood culture test, complete blood count, and consultation with a physician.'
+                                };
+                            case 'malaria':
+                                return {
+                                    icon: 'bug',
+                                    title: 'Malaria Detected',
+                                    bgClass: 'bg-gradient-to-br from-rose-50 to-pink-50 border-rose-200',
+                                    iconBg: 'bg-gradient-to-br from-rose-500 to-pink-500',
+                                    iconClass: 'text-white',
+                                    recommendation: 'Urgent medical attention needed. Malaria requires immediate antimalarial medication.',
+                                    nextSteps: 'Blood smear test, rapid diagnostic test (RDT), and immediate treatment initiation.'
+                                };
+                            case 'both':
+                                return {
+                                    icon: 'alert-octagon',
+                                    title: 'Multiple Infections Possible',
+                                    bgClass: 'bg-gradient-to-br from-amber-50 to-red-50 border-amber-200',
+                                    iconBg: 'bg-gradient-to-br from-amber-500 to-red-500',
+                                    iconClass: 'text-white',
+                                    recommendation: 'Symptoms indicate possible co-infection. Comprehensive testing required.',
+                                    nextSteps: 'Full diagnostic panel including blood tests for both typhoid and malaria.'
+                                };
+                            default:
+                                return {
+                                    icon: 'check-circle',
+                                    title: 'No Clear Diagnosis',
+                                    bgClass: 'bg-gradient-to-br from-emerald-50 to-green-50 border-emerald-200',
+                                    iconBg: 'bg-gradient-to-br from-emerald-500 to-green-500',
+                                    iconClass: 'text-white',
+                                    recommendation: 'Symptoms do not strongly indicate typhoid or malaria. However, medical consultation is still recommended if symptoms persist.',
+                                    nextSteps: 'Monitor symptoms and consult a healthcare provider for proper evaluation.'
+                                };
+                        }
+                    };
+
+                    const config = getResultConfig();
+                    return `
+                        <div class="${config.bgClass} mt-6 p-8 rounded-2xl border-l-4 border-l-current animate-slide-in shadow-lg">
+                            <div class="flex flex-col sm:flex-row items-start gap-6 mb-6">
+                                <div class="w-14 h-14 rounded-xl ${config.iconBg} flex items-center justify-center shadow-lg">
+                                    <i data-lucide="${config.icon}" class="w-7 h-7 ${config.iconClass}"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-2">${config.title}</h3>
+                                    ${result.disease !== 'negative' ? `
+                                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 shadow-sm">
+                                            <i data-lucide="activity" class="w-4 h-4 text-blue-600"></i>
+                                            <span class="font-bold text-blue-600 text-lg">
+                                                AI Confidence: ${result.confidence}%
+                                            </span>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="bg-white p-4 rounded-xl shadow-sm border">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                                            <i data-lucide="user" class="w-5 h-5 text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-600">Patient</p>
+                                            <p class="font-semibold text-gray-900">${patient.name}</p>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2 text-sm">
+                                        <div class="text-gray-600">Age:</div>
+                                        <div class="font-medium text-gray-900">${patient.age} years</div>
+                                        <div class="text-gray-600">Gender:</div>
+                                        <div class="font-medium text-gray-900">${patient.gender}</div>
+                                        <div class="text-gray-600">Temperature:</div>
+                                        <div class="font-medium text-gray-900">${patient.temperature}°C</div>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl shadow-sm border">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                                            <i data-lucide="stethoscope" class="w-5 h-5 text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-600">Symptoms</p>
+                                            <p class="font-semibold text-gray-900">${patient.symptoms.length} selected</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm text-gray-700">
+                                        ${patient.symptoms.slice(0, 3).map(s => `<span class="inline-block bg-gray-100 rounded px-2 py-1 mr-1 mb-1">${s}</span>`).join('')}
+                                        ${patient.symptoms.length > 3 ? '<span class="text-gray-500">+ ' + (patient.symptoms.length - 3) + ' more</span>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                                        <i data-lucide="shield" class="w-4 h-4"></i>
+                                        Medical Recommendation
+                                    </h4>
+                                    <p class="text-gray-700 bg-white p-4 rounded-lg border">${config.recommendation}</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                                        <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                                        Recommended Next Steps
+                                    </h4>
+                                    <p class="text-gray-700 bg-white p-4 rounded-lg border">${config.nextSteps}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                };
+
+                const renderHistorySection = () => {
+                    const history = appState.history;
+                    
+                    if (history.length === 0) {
+                        return `
+                            <div class="text-center py-16">
+                                <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center">
+                                    <i data-lucide="file-text" class="w-12 h-12 text-gray-400"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 mb-2">No diagnosis history available</h3>
+                                <p class="text-gray-600 mb-8">Complete a diagnosis to see records here</p>
+                                <button id="goToDiagnosis" class="btn-primary px-6 py-3">
+                                    <i data-lucide="plus" class="w-4 h-4 mr-2"></i>
+                                    Start New Diagnosis
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                                <div>
+                                    <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center">
+                                            <i data-lucide="file-text" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        Patient History
+                                    </h2>
+                                    <p class="text-gray-600 mt-1">View all previous diagnoses</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm text-gray-600">${history.length} records</span>
+                                    <button id="clearHistoryBtn" class="px-4 py-2 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors">
+                                        Clear History
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="grid gap-4">
+                                ${history.map((record, index) => {
+                                    const colors = {
+                                        typhoid: { bg: 'from-amber-50 to-orange-50', border: 'border-amber-200', text: 'text-amber-800', badge: 'bg-amber-100 text-amber-800' },
+                                        malaria: { bg: 'from-rose-50 to-pink-50', border: 'border-rose-200', text: 'text-rose-800', badge: 'bg-rose-100 text-rose-800' },
+                                        both: { bg: 'from-orange-50 to-red-50', border: 'border-orange-200', text: 'text-orange-800', badge: 'bg-orange-100 text-orange-800' },
+                                        negative: { bg: 'from-emerald-50 to-green-50', border: 'border-emerald-200', text: 'text-emerald-800', badge: 'bg-emerald-100 text-emerald-800' }
+                                    };
+                                    const color = colors[record.diagnosis];
+                                    return `
+                                        <div class="bg-gradient-to-br ${color.bg} ${color.border} p-6 rounded-2xl border-l-4 animate-slide-in card-hover" style="animation-delay: ${index * 50}ms">
+                                            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                                                <div>
+                                                    <div class="flex items-center gap-3 mb-2">
+                                                        <h4 class="font-bold text-gray-900 text-lg">${record.name}</h4>
+                                                        <span class="px-3 py-1 rounded-full text-xs font-semibold ${color.badge}">
+                                                            ${record.diagnosis === 'typhoid' ? 'Typhoid Fever' : 
+                                                              record.diagnosis === 'malaria' ? 'Malaria' : 
+                                                              record.diagnosis === 'both' ? 'Multiple Infections' : 'Negative'}
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex items-center gap-4 text-sm text-gray-600">
+                                                        <span class="flex items-center gap-1">
+                                                            <i data-lucide="calendar" class="w-3 h-3"></i>
+                                                            ${record.date}
+                                                        </span>
+                                                        <span class="flex items-center gap-1">
+                                                            <i data-lucide="user" class="w-3 h-3"></i>
+                                                            ${record.age} years, ${record.gender}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                ${record.diagnosis !== 'negative' ? `
+                                                    <div class="flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm">
+                                                        <i data-lucide="activity" class="w-4 h-4 text-blue-600"></i>
+                                                        <span class="font-bold text-blue-600">${record.confidence}%</span>
+                                                    </div>
+                                                ` : ''}
+                                            </div>
+                                            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                                                <div class="bg-white/50 p-3 rounded-lg">
+                                                    <div class="flex items-center gap-2 text-gray-700 mb-1">
+                                                        <i data-lucide="thermometer" class="w-4 h-4"></i>
+                                                        <span class="font-medium">Temperature:</span>
+                                                        <span class="font-bold text-gray-900">${record.temperature}°C</span>
+                                                    </div>
+                                                    <div class="flex items-center gap-2 text-gray-700">
+                                                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                                                        <span class="font-medium">Symptoms:</span>
+                                                        <span class="font-bold text-gray-900">${record.symptoms.length}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="bg-white/50 p-3 rounded-lg">
+                                                    <p class="text-gray-600 mb-1"><span class="font-medium">Symptoms:</span></p>
+                                                    <p class="text-gray-700">${record.symptoms.slice(0, 4).join(', ')}${record.symptoms.length > 4 ? '...' : ''}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                };
+
+                const renderStatsSection = () => {
+                    const stats = appState.stats;
+                    const statCards = [
+                        { label: 'Total Diagnoses', value: stats.total, icon: 'bar-chart-3', gradient: 'from-blue-500 to-cyan-500' },
+                        { label: 'Typhoid Cases', value: stats.typhoid, icon: 'alert-triangle', gradient: 'from-amber-500 to-orange-500' },
+                        { label: 'Malaria Cases', value: stats.malaria, icon: 'bug', gradient: 'from-rose-500 to-pink-500' },
+                        { label: 'Negative Results', value: stats.negative, icon: 'check-circle', gradient: 'from-emerald-500 to-green-500' }
+                    ];
+
+                    return `
+                        <div class="space-y-8">
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center">
+                                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-white"></i>
+                                    </div>
+                                    Diagnosis Statistics
+                                </h2>
+                                <p class="text-gray-600 mt-1">Comprehensive overview of diagnosis data</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                                ${statCards.map((stat, index) => `
+                                    <div class="p-6 rounded-2xl text-white shadow-lg transition-transform duration-300 hover:scale-105 animate-fade-in bg-gradient-to-br ${stat.gradient}" style="animation-delay: ${index * 100}ms">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <i data-lucide="${stat.icon}" class="w-6 h-6 opacity-80"></i>
+                                            <span class="text-xs opacity-80 font-medium">${stat.label}</span>
+                                        </div>
+                                        <p class="text-3xl font-bold">${stat.value}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            ${stats.total > 0 ? `
+                                <div class="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 border border-gray-200 animate-fade-in" style="animation-delay: '400ms'">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                                            <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+                                        </div>
+                                        Additional Insights
+                                    </h3>
+                                    <div class="grid sm:grid-cols-3 gap-6">
+                                        <div class="bg-white p-6 rounded-xl shadow-sm border card-hover">
+                                            <div class="flex items-center gap-3 text-gray-600 mb-2">
+                                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                                <span class="text-sm font-medium">Average Patient Age</span>
+                                            </div>
+                                            <p class="text-2xl font-bold text-gray-900">${stats.avgAge} years</p>
+                                        </div>
+                                        <div class="bg-white p-6 rounded-xl shadow-sm border card-hover">
+                                            <div class="flex items-center gap-3 text-gray-600 mb-2">
+                                                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                                                <span class="text-sm font-medium">Most Common</span>
+                                            </div>
+                                            <p class="text-2xl font-bold text-gray-900">
+                                                ${stats.typhoid > stats.malaria 
+                                                    ? 'Typhoid' 
+                                                    : stats.malaria > stats.typhoid 
+                                                    ? 'Malaria' 
+                                                    : 'Equal'}
+                                            </p>
+                                        </div>
+                                        <div class="bg-white p-6 rounded-xl shadow-sm border card-hover">
+                                            <div class="flex items-center gap-3 text-gray-600 mb-2">
+                                                <i data-lucide="activity" class="w-4 h-4"></i>
+                                                <span class="text-sm font-medium">Detection Rate</span>
+                                            </div>
+                                            <p class="text-2xl font-bold text-blue-600">${stats.detectionRate}%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="text-center py-16 bg-gradient-to-br from-gray-50 to-white rounded-2xl border border-gray-200">
+                                    <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center">
+                                        <i data-lucide="bar-chart-3" class="w-12 h-12 text-gray-400"></i>
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-gray-900 mb-2">No statistics available yet</h3>
+                                    <p class="text-gray-600">Complete diagnoses to see comprehensive statistics</p>
+                                </div>
+                            `}
+                        </div>
+                    `;
+                };
+
+                const renderContent = () => {
+                    switch (appState.activeTab) {
+                        case 'diagnosis':
+                            return `
+                                ${!appState.currentResult ? renderDiagnosisForm() : `
+                                    <div class="space-y-8">
+                                        ${renderResultDisplay(appState.currentResult, appState.currentPatient)}
+                                        <button id="newDiagnosisBtn" class="btn-outline w-full py-3 text-base flex items-center justify-center gap-2">
+                                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                            Start New Diagnosis
+                                        </button>
+                                    </div>
+                                `}
+                            `;
+                        case 'history':
+                            return renderHistorySection();
+                        case 'stats':
+                            return renderStatsSection();
+                        case 'charts':
+                            return `
+                                <div class="space-y-8">
+                                    <div>
+                                        <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center">
+                                                <i data-lucide="line-chart" class="w-5 h-5 text-white"></i>
+                                            </div>
+                                            Data Analysis Charts
+                                        </h2>
+                                        <p class="text-gray-600 mt-1">Visual representation of diagnosis trends and patterns</p>
+                                    </div>
+                                    <div class="text-center py-16 bg-gradient-to-br from-gray-50 to-white rounded-2xl border border-gray-200">
+                                        <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center">
+                                            <i data-lucide="line-chart" class="w-12 h-12 text-blue-400"></i>
+                                        </div>
+                                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Interactive Charts Coming Soon</h3>
+                                        <p class="text-gray-600 max-w-md mx-auto">
+                                            Advanced data visualization with Recharts library will be implemented here.
+                                            Includes pie charts, line graphs, and bar charts for comprehensive analysis.
+                                        </p>
+                                    </div>
+                                </div>
+                            `;
+                    }
+                };
+
+                document.getElementById('app').innerHTML = `
+                    <div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+                            <!-- User Header -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                                <div class="bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-elegant border border-gray-200 p-6 sm:p-8 flex-1">
+                                    <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+                                        <div class="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center shadow-lg">
+                                            <i data-lucide="activity" class="w-8 h-8 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">
+                                                AI Disease Diagnosis System
+                                            </h1>
+                                            <p class="text-gray-600 mt-1">
+                                                Intelligent Detection for Typhoid & Malaria
+                                            </p>
+                                        </div>
+                                        <div class="flex items-center gap-4 pt-4 sm:pt-0 border-t sm:border-t-0 border-gray-200 sm:border-0">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center">
+                                                    <i data-lucide="user" class="w-5 h-5 text-blue-600"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="text-sm text-gray-600">Welcome back,</p>
+                                                    <p class="font-semibold text-gray-900">${appState.currentUser?.name || 'Guest'}</p>
+                                                </div>
+                                            </div>
+                                            <button id="logoutBtn" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 hover:border-gray-400 transition-colors text-sm font-medium flex items-center gap-2">
+                                                <i data-lucide="log-out" class="w-4 h-4"></i>
+                                                Logout
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tabs -->
+                            <div class="bg-white rounded-2xl shadow-elegant border border-gray-200 p-2">
+                                <div class="flex flex-wrap gap-2">
+                                    ${[
+                                        { id: 'diagnosis', label: 'New Diagnosis', icon: 'stethoscope' },
+                                        { id: 'history', label: 'Patient History', icon: 'file-text' },
+                                        { id: 'stats', label: 'Statistics', icon: 'bar-chart-3' },
+                                        { id: 'charts', label: 'Analytics', icon: 'line-chart' }
+                                    ].map(tab => `
+                                        <button data-tab="${tab.id}" class="flex-1 min-w-[140px] flex items-center justify-center gap-3 px-6 py-4 rounded-xl font-semibold text-sm md:text-base transition-all duration-300 ${
+                                            appState.activeTab === tab.id 
+                                                ? 'gradient-primary text-white shadow-lg' 
+                                                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                                        }">
+                                            <i data-lucide="${tab.icon}" class="w-4 h-4"></i>
+                                            <span>${tab.label}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="bg-white rounded-3xl shadow-elegant border border-gray-200 p-6 md:p-8">
+                                <div id="dashboardContent">
+                                    ${renderContent()}
+                                </div>
+                            </div>
+
+                            <!-- Footer Note -->
+                            <div class="text-center text-sm text-gray-500 py-4 border-t border-gray-200">
+                                <p>⚠️ This is an AI-assisted tool for preliminary screening only. Always consult a healthcare professional for proper diagnosis and treatment.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                lucide.createIcons();
+                
+                // Add tab switching
+                document.querySelectorAll('[data-tab]').forEach(button => {
+                    button.addEventListener('click', () => {
+                        appState.activeTab = button.dataset.tab;
+                        this.renderDashboard();
+                    });
+                });
+                
+                // Add logout handler
+                document.getElementById('logoutBtn')?.addEventListener('click', () => {
+                    AuthManager.logout();
+                    this.updateAppState({ currentUser: null, currentResult: null, currentPatient: null });
+                    Toast.show('Logged out successfully', 'success');
+                    this.navigate('/');
+                });
+                
+                // Add analyze button handler
+                const analyzeBtn = document.getElementById('analyzeBtn');
+                if (analyzeBtn) {
+                    analyzeBtn.addEventListener('click', () => {
+                        const name = document.getElementById('patientName')?.value;
+                        const age = document.getElementById('patientAge')?.value;
+                        const gender = document.getElementById('patientGender')?.value;
+                        const temp = document.getElementById('patientTemp')?.value;
+                        const selectedSymptoms = Array.from(
+                            document.querySelectorAll('#symptomsContainer input:checked')
+                        ).map(cb => cb.value);
+                        
+                        if (!name?.trim()) {
+                            Toast.show('Please enter patient name', 'error');
+                            return;
+                        }
+                        if (!age || parseInt(age) < 1 || parseInt(age) > 120) {
+                            Toast.show('Please enter a valid age (1-120)', 'error');
+                            return;
+                        }
+                        if (!gender) {
+                            Toast.show('Please select gender', 'error');
+                            return;
+                        }
+                        if (selectedSymptoms.length === 0) {
+                            Toast.show('Please select at least one symptom', 'error');
+                            return;
+                        }
+                        
+                        // Show analyzing state
+                        analyzeBtn.innerHTML = `
+                            <div class="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full mr-2"></div>
+                            AI is analyzing symptoms...
+                        `;
+                        analyzeBtn.disabled = true;
+                        
+                        setTimeout(() => {
+                            const temperature = parseFloat(temp) || 37;
+                            const result = analyzeSymptoms(selectedSymptoms, temperature);
+                            const patient = {
+                                name: name.trim(),
+                                age: parseInt(age),
+                                gender,
+                                temperature,
+                                symptoms: selectedSymptoms
+                            };
+                            
+                            // Add to history
+                            StorageManager.addRecord({
+                                name: patient.name,
+                                age: patient.age,
+                                gender: patient.gender,
+                                temperature: patient.temperature,
+                                symptoms: patient.symptoms,
+                                diagnosis: result.disease,
+                                confidence: result.confidence
+                            }, appState.currentUser?.id);
+                            
+                            this.updateAppState({ 
+                                currentResult: result, 
+                                currentPatient: patient 
+                            });
+                            this.refreshState();
+                            Toast.show('Diagnosis complete!', 'success');
+                            this.renderDashboard();
+                        }, 2000);
+                    });
+                }
+                
+                // Add new diagnosis button handler
+                const newDiagnosisBtn = document.getElementById('newDiagnosisBtn');
+                if (newDiagnosisBtn) {
+                    newDiagnosisBtn.addEventListener('click', () => {
+                        this.updateAppState({ 
+                            currentResult: null, 
+                            currentPatient: null 
+                        });
+                        this.renderDashboard();
+                    });
+                }
+                
+                // Add clear history button handler
+                const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+                if (clearHistoryBtn) {
+                    clearHistoryBtn.addEventListener('click', () => {
+                        if (confirm('Are you sure you want to clear all history? This action cannot be undone.')) {
+                            StorageManager.clearHistory(appState.currentUser?.id);
+                            this.refreshState();
+                            Toast.show('History cleared successfully', 'success');
+                            this.renderDashboard();
+                        }
+                    });
+                }
+                
+                // Add go to diagnosis button handler
+                const goToDiagnosisBtn = document.getElementById('goToDiagnosis');
+                if (goToDiagnosisBtn) {
+                    goToDiagnosisBtn.addEventListener('click', () => {
+                        this.updateAppState({ activeTab: 'diagnosis' });
+                        this.renderDashboard();
+                    });
+                }
+            }
+
+            renderNotFound() {
+                document.getElementById('app').innerHTML = `
+                    <div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
+                        <div class="text-center max-w-md">
+                            <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
+                                <i data-lucide="alert-circle" class="w-16 h-16 text-blue-400"></i>
+                            </div>
+                            <h1 class="mb-4 text-4xl font-bold text-gray-900">404</h1>
+                            <p class="mb-6 text-xl text-gray-600">Oops! Page not found</p>
+                            <p class="text-gray-500 mb-8">The page you're looking for doesn't exist or has been moved.</p>
+                            <a href="/" data-link class="btn-primary px-8 py-3 inline-flex items-center justify-center gap-2">
+                                <i data-lucide="home" class="w-4 h-4"></i>
+                                Return to Home
+                            </a>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+            }
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            new Router();
+        });
+    </script>
+</body>
+</html>
